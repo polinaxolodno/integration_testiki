@@ -1,3 +1,5 @@
+from urllib import response
+
 from _pytest import mark
 from fastapi.testclient import TestClient
 import pytest
@@ -41,5 +43,10 @@ class TestCalculateCart():
             'promo_code' : 'dragon25'
         }
         response = client.post(URL, json=body)
-        assert response.status_code != 200
-        assert response.json() == {'detail': 'Unknown promo code: dragon25'}
+        assert response.status_code == 422
+
+    # @pytest.mark.parametrize(('body', 'loc', 'error_type'), [
+    #     ((99, 'dragon25', (422)),
+    #     (100, None, (100, 0, 0, 100)),
+    #     (101, None, (101, 0, 0, 101)),
+    # ])

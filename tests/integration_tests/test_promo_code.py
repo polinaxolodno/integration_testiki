@@ -9,7 +9,7 @@ client = TestClient(app)
 URL = '/api/v1/promo-code/get/{code}'
 
 def test_lower_promo_code() -> None:
-    body = {'promo_code':'dragon25'}
-    response = client.get(URL)
+    body = 'dragon25'
+    response = client.get(f"/api/v1/promo-code/get/{body}")
     assert response.status_code == 404
-    assert response.json() == {"detail": "Promo code {'dragon25'} not found"}
+    assert response.json() == {"detail": f"Promo code {body} not found"}
